@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>润泽科技内部 AI 客服/运营知识助手 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Runze Internal MVP</p>
+          <h1>AI 客服/运营知识助手</h1>
+        </div>
+        <div class="status-strip" aria-label="项目状态">
+          <span>内部辅助</span>
+          <span>人工复核</span>
+          <span>未接 ERP</span>
+        </div>
+      </header>
+
+      <section class="layout" aria-label="内部工具工作区">
+        <aside class="sidebar">
+          <div class="section-title">典型场景</div>
+          <div class="scenario-list" id="scenarioList"></div>
+
+          <div class="section-title">边界</div>
+          <ul class="plain-list">
+            <li>不自动发送给客户</li>
+            <li>不读取订单、库存、客户数据库</li>
+            <li>报价、退款、发票必须人工确认</li>
+          </ul>
+        </aside>
+
+        <section class="main-panel">
+          <div class="input-row">
+            <label for="questionInput">客户问题 / 运营任务</label>
+            <textarea id="questionInput" rows="5">客户问发财树叶子发黄，是不是快死了，要怎么处理？</textarea>
+          </div>
+          <div class="toolbar">
+            <label class="provider-control" for="providerSelect">
+              模型
+              <select id="providerSelect">
+                <option value="local">本地规则</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="qwen">通义千问</option>
+              </select>
+            </label>
+            <button id="generateBtn" type="button">生成回复草稿</button>
+            <button id="clearBtn" type="button" class="secondary">清空</button>
+          </div>
+
+          <div class="result-grid">
+            <section class="result-section primary-output">
+              <div class="section-title">回复草稿</div>
+              <p id="replyDraft" class="draft"></p>
+            </section>
+
+            <section class="result-section">
+              <div class="section-title">识别结果</div>
+              <dl class="kv">
+                <div><dt>意图</dt><dd id="intentText">-</dd></div>
+                <div><dt>置信度</dt><dd id="confidenceText">-</dd></div>
+                <div><dt>匹配知识</dt><dd id="matchText">-</dd></div>
+                <div><dt>风险等级</dt><dd id="riskText">-</dd></div>
+                <div><dt>调用模式</dt><dd id="modeText">-</dd></div>
+              </dl>
+            </section>
+
+            <section class="result-section">
+              <div class="section-title">人工复核清单</div>
+              <ul id="reviewList" class="check-list"></ul>
+            </section>
+
+            <section class="result-section">
+              <div class="section-title">系统边界</div>
+              <ul id="boundaryList" class="plain-list compact"></ul>
+            </section>
+          </div>
+        </section>
+
+        <aside class="log-panel">
+          <div class="section-title">运行日志</div>
+          <div id="runLog" class="run-log"></div>
+          <div class="section-title">知识库覆盖</div>
+          <div id="coverage" class="coverage"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.browser.js"></script>
+  </body>
+</html>
